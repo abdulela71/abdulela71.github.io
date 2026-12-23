@@ -61,6 +61,8 @@ textarea{width:100%;margin-top:14px;font:17px/1.6 Greta,Tahoma,sans-serif;paddin
 .m1{animation:a1 3s -1.3s ease-out infinite}.m1.b{animation-delay:-1.12s}.m2{animation:a2 3s -1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}.m3{animation:a3 2.6s linear infinite alternate}.m4{animation:a4 1.2s infinite}.m5{animation:a5 2.6s infinite;transform-box:fill-box;transform-origin:100% 100%}
 @media(max-width:480px){.bts>*{width:100%}.prog i{width:17px;height:17px}.logo{width:108px}.ops svg.v{width:78px;height:64px}.ops button{padding:12px 16px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+.sw{display:inline-block;margin-top:12px}@media(max-width:480px){.sw{display:block;text-align:center}}
 </style>
 </head>
 <body>
@@ -172,14 +174,14 @@ async function send(x,L,R){const t=intl(C.tel),ex=L.filter(l=>l.e).map(l=>l.b.re
 function result(){at=Q.length+1;const x=plan(),B=x.B,L=gets(x),w=why(),R=ready(),[p,c]=MON[x.k];
  const cal=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map(t=>`<span>${t}</span>`).join('')+Array.from({length:30},(_,i)=>{const t=i+1,o=p.indexOf(t);return `<i class="${c.includes(t)?'c':o>=0?'p':''}" style="grid-column:${(t+3)%7+1};--k:${o}">${t}</i>`}).join('');
  const text=`نتيجة اختبار باقات آماد\n${C.org}\nالباقة المناسبة: ${B.n} (${B.pl})\n\nيصلكم كل شهر:\n${L.map(l=>`- ${l.n?l.n+' ':''}${l.b}`).join('\n')}\n\nالجاهزية: ${R.s} من 10`;
- const wa=`https://wa.me/${WA}?text=${encodeURIComponent(`السلام عليكم، أنا ${C.name} من ${C.org}\nظهرت لنا باقة (${B.n}) في اختبار باقات آماد، ونريد أن نعرف التفاصيل`)}`;
+ const wa=`https://wa.me/${WA}?text=${encodeURIComponent(`السلام عليكم، أنا ${C.name} من ${C.org}\nظهرت لنا باقة (${B.n}) في اختبار باقات آماد، ونريد أن نعرف التفاصيل\n\nنوع الجهة: ${TYPES[C.type]}\nالجوال: ${digits(C.tel)}\nحال الحسابات: ${ans('state')}\nأهم نتيجة: ${ans('goal')}\nالحسابات المطلوبة: ${ans('plats')}\nالفيديو: ${ans('video')}\nالإعلانات الممولة: ${ans('ads')}\nالرد على الجمهور: ${ans('rep')}\nمن يتابع معكم: ${ans('who')}\nالقرار: ${ans('when')}`)}`;
  show(`<div class="rs"><p>${esc(C.org)}، باقتكم المناسبة:</p><h2 tabindex="-1">${B.n}</h2><p class="pl">الباقة ${B.pl}</p><p class="for">${B.f}</p><p class="sent" id="sn" role="status"><i></i><span>نرسل نسخة إلى فريق آماد</span></p>
  <div class="cal" role="img" aria-label="شهر مثال فيه ${p.length} منشوراً منها ${c.length} فيديو">${cal}</div><p class="leg"><span><i></i>منشور</span><span><i class="c"></i>فيديو</span><span>شهر مثال</span></p>
  <div class="bl"><h3>ماذا يصلكم كل شهر؟</h3><ul class="gt">${L.map(l=>`<li class="${l.sub?'sub':''}"><span class="n">${l.n||'<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M4 13l5.500 5.500L20 7" fill="none" stroke="currentColor" stroke-width="3.400"/></svg>'}</span><div><b>${l.b}${l.e?'<em>إضافة على الباقة</em>':''}</b><p>${l.p}</p></div></li>`).join('')}</ul></div>
  <div class="bl"><h3>لماذا اخترناها لكم؟</h3><ul class="t">${w.map(t=>`<li>${t}</li>`).join('')}</ul></div>
  <div class="bl"><h3>جاهزيتكم ونصيحتنا</h3><p class="sc"><b>${R.s}</b><span>من 10، ${R.m}</span></p><div class="ten" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<R.s?'f':''}"></i>`).join('')}</div><ul class="t">${R.d.map(t=>`<li>${t}</li>`).join('')}</ul></div>
  <div class="bts"><a class="a go" target="_blank" rel="noopener" href="${wa}">تواصلوا معنا على واتساب</a><button type="button" class="ln" id="cp">انسخوا النتيجة</button></div><button type="button" class="bk" id="re" style="margin-top:18px">أعيدوا الاختبار</button></div>`);
- send(x,L,R).then(ok=>{const s=$('sn');if(!s)return;s.classList.toggle('ok',ok);s.lastChild.textContent=ok?'وصلت النتيجة إلى فريق آماد، ونتواصل معكم قريباً':'لم تصلنا نتيجتكم بعد، أرسلوها لنا بزر واتساب في آخر الصفحة';});
+ send(x,L,R).then(ok=>{const s=$('sn');if(!s)return;s.classList.toggle('ok',ok);s.lastChild.textContent=ok?'وصلت النتيجة إلى فريق آماد، ونتواصل معكم قريباً':'لم تصلنا نتيجتكم بعد، أرسلوها لنا بضغطة واحدة';if(!ok){const l=document.createElement('a');l.className='a go sw';l.id='sw';l.target='_blank';l.rel='noopener';l.href=wa;l.textContent='أرسلوا نتيجتكم على واتساب';s.after(l);}});
  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('cp').textContent='نُسخت النتيجة';}catch{if(!$('out')){const t=document.createElement('textarea');t.id='out';t.readOnly=true;t.value=text;t.setAttribute('aria-label','نص النتيجة للنسخ');$('re').before(t);t.select();}}};
  $('re').onclick=start;}
 start();
