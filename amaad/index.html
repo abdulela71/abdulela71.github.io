@@ -91,7 +91,7 @@ textarea{width:100%;margin-top:14px;font:17px/1.6 Greta,Tahoma,sans-serif;paddin
 </svg><div class="prog" id="prog" role="img" aria-label=""></div></div></header>
 <main id="main"><div class="wrap" id="app" aria-live="polite"></div></main>
 <script>{
-const T='000000011010000011111111011111111112222222222222000011111111011111111111111111111112222222222222000011111011011111111111112112112222222222222222000011111011011111111111112112112222222222222222000011111011011111111111112112112222222222222222',FS='https://formsubmit.co/ajax/'+atob('YWJkdWxlbGE3MUBnbWFpbC5jb20='),WA='966562904900';
+const T='000000011010000011111111011111111112222222222222000011111111011111111111111111111112222222222222000011111011011111111111112112112222222222222222000011111011011111111111112112112222222222222222000011111011011111111111112112112222222222222222',FS='https://formsubmit.co/ajax/'+atob('NzhhYjI3YjlhNGQyZWMwNzQ0MDhlODk4ODczMzE4NDM='),WA='966562904900';
 // أسئلة عن واقع الجهة: كل جواب يغيّر الترشيح أو يفيد فريق آماد
 const V=[
 '<svg class="v" viewBox="0 0 92 76" aria-hidden="true"><rect width="92" height="76" fill="#5F294A"/><circle class="m2" cx="22" cy="26" r="11" fill="#DB9C61"/><rect class="m1" x="42" y="18" width="38" height="7" rx="2" fill="#fff"/><rect class="m1 b" x="50" y="31" width="30" height="7" rx="2" fill="#E2BEBA"/><rect class="m1 b" x="12" y="54" width="68" height="9" rx="2" fill="#DB9C61"/></svg>',
@@ -169,7 +169,7 @@ function who(){at=Q.length;show(`<div class="q"><h2 tabindex="-1">نتيجتكم
 const ans=k=>{const q=Q.find(q=>q.k===k),a=A[k];return q.multi?a.map(i=>q.o[i]).join('، '):Array.isArray(q.o[a])?q.o[a].join('، '):q.o[a];};
 async function send(x,L,R){const t=intl(C.tel),ex=L.filter(l=>l.e).map(l=>l.b.replace(/^منها /,'')),hot=['عالية، الميزانية معتمدة','متوسطة، ينتظرون اعتماد الميزانية','متوسطة، يقارنون بين العروض','عادية، يستكشفون'][A.when];
  const body={_subject:`اختبار الباقات: ${C.org}، ${x.B.n}`,_template:'table',_captcha:'false',_honey:C.hp||'','الجهة':C.org,'نوع الجهة':TYPES[C.type],'الاسم':C.name,'الجوال':t,'واتساب':'https://wa.me/'+t,'الباقة المناسبة':`${x.B.n} (${x.B.pl})`,'إضافات على الباقة':ex.length?ex.join('، '):'لا شيء','أولوية التواصل':hot,'حال الحسابات':ans('state'),'أهم نتيجة':ans('goal'),'الحسابات المطلوبة':ans('plats'),'الفيديو':ans('video'),'الإعلانات الممولة':ans('ads'),'الرد على الجمهور':ans('rep'),'من يتابع معنا':ans('who'),'القرار':ans('when'),'الجاهزية':R.s+' من 10','نصيحتنا لهم':R.d.join('، '),'وقت الاختبار':new Date().toLocaleString('ar-SA-u-nu-latn-ca-gregory',{timeZone:'Asia/Riyadh',dateStyle:'medium',timeStyle:'short'})};
- const c=new AbortController(),z=setTimeout(()=>c.abort(),12000);
+ const c=new AbortController(),z=setTimeout(()=>c.abort(),240000);
  try{const r=await fetch(FS,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:c.signal,keepalive:true}),j=await r.json();return r.ok&&String(j.success)==='true';}catch{return false;}finally{clearTimeout(z);}}
 function result(){at=Q.length+1;const x=plan(),B=x.B,L=gets(x),w=why(),R=ready(),[p,c]=MON[x.k];
  const cal=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map(t=>`<span>${t}</span>`).join('')+Array.from({length:30},(_,i)=>{const t=i+1,o=p.indexOf(t);return `<i class="${c.includes(t)?'c':o>=0?'p':''}" style="grid-column:${(t+3)%7+1};--k:${o}">${t}</i>`}).join('');
@@ -181,7 +181,8 @@ function result(){at=Q.length+1;const x=plan(),B=x.B,L=gets(x),w=why(),R=ready()
  <div class="bl"><h3>لماذا اخترناها لكم؟</h3><ul class="t">${w.map(t=>`<li>${t}</li>`).join('')}</ul></div>
  <div class="bl"><h3>جاهزيتكم ونصيحتنا</h3><p class="sc"><b>${R.s}</b><span>من 10، ${R.m}</span></p><div class="ten" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<R.s?'f':''}"></i>`).join('')}</div><ul class="t">${R.d.map(t=>`<li>${t}</li>`).join('')}</ul></div>
  <div class="bts"><a class="a go" target="_blank" rel="noopener" href="${wa}">تواصلوا معنا على واتساب</a><button type="button" class="ln" id="cp">انسخوا النتيجة</button></div><button type="button" class="bk" id="re" style="margin-top:18px">أعيدوا الاختبار</button></div>`);
- send(x,L,R).then(ok=>{const s=$('sn');if(!s)return;s.classList.toggle('ok',ok);s.lastChild.textContent=ok?'وصلت النتيجة إلى فريق آماد، ونتواصل معكم قريباً':'لم تصلنا نتيجتكم بعد، أرسلوها لنا بضغطة واحدة';if(!ok){const l=document.createElement('a');l.className='a go sw';l.id='sw';l.target='_blank';l.rel='noopener';l.href=wa;l.textContent='أرسلوا نتيجتكم على واتساب';s.after(l);}});
+ const sn=$('sn'),slow=setTimeout(()=>{sn.lastChild.textContent='نتيجتكم في الطريق إلى فريق آماد، ولا تحتاجون الانتظار'},6000);
+ send(x,L,R).then(ok=>{clearTimeout(slow);const s=$('sn');if(!s||s!==sn)return;s.classList.toggle('ok',ok);s.lastChild.textContent=ok?'وصلت النتيجة إلى فريق آماد، ونتواصل معكم قريباً':'لم تصلنا نتيجتكم بعد، أرسلوها لنا بضغطة واحدة';if(!ok){const l=document.createElement('a');l.className='a go sw';l.id='sw';l.target='_blank';l.rel='noopener';l.href=wa;l.textContent='أرسلوا نتيجتكم على واتساب';s.after(l);}});
  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('cp').textContent='نُسخت النتيجة';}catch{if(!$('out')){const t=document.createElement('textarea');t.id='out';t.readOnly=true;t.value=text;t.setAttribute('aria-label','نص النتيجة للنسخ');$('re').before(t);t.select();}}};
  $('re').onclick=start;}
 start();
