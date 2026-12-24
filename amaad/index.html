@@ -56,13 +56,17 @@ input[type=tel]{direction:ltr;text-align:right}input.bad{border-color:#a8331f}.e
 .sc{display:flex;align-items:baseline;gap:12px}.sc b{font-size:58px;line-height:1.15;color:var(--wine)}.sc span{font-size:21px}
 .ten{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:8px 0 14px}.ten i{height:16px;border-radius:3px;background:#ead9d2}.ten .f{background:var(--gold)}
 .bts{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
-textarea{width:100%;margin-top:14px;font:17px/1.6 Greta,Tahoma,sans-serif;padding:14px;border:1.5px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-height:200px}
+textarea{width:100%;margin-top:14px;font:19px/1.6 Greta,Tahoma,sans-serif;padding:14px;border:1.5px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-height:120px;resize:vertical}textarea:focus{outline:3px solid var(--gold);outline-offset:1px}textarea::placeholder,input::placeholder{color:#8d7682;opacity:1}
 @keyframes a1{0%,12%{transform:translateX(70px)}30%,88%{transform:none}100%{transform:none}}@keyframes a2{0%,30%{transform:scale(0)}46%,100%{transform:none}}@keyframes a3{0%{transform:translateX(0)}100%{transform:translateX(-46px)}}@keyframes a4{50%{opacity:.15}}@keyframes a5{0%,55%{transform:rotate(-16deg)}66%,100%{transform:none}}
 .m1{animation:a1 3s -1.3s ease-out infinite}.m1.b{animation-delay:-1.12s}.m2{animation:a2 3s -1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}.m3{animation:a3 2.6s linear infinite alternate}.m4{animation:a4 1.2s infinite}.m5{animation:a5 2.6s infinite;transform-box:fill-box;transform-origin:100% 100%}
 @media(max-width:480px){.bts>*{width:100%}.prog i{width:17px;height:17px}.logo{width:108px}.ops svg.v{width:78px;height:64px}.ops button{padding:12px 16px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 
 .sw{display:inline-block;margin-top:12px}@media(max-width:480px){.sw{display:block;text-align:center}}
+
+[hidden]{display:none!important}.ops button[disabled]:not(.on){opacity:.45;cursor:default}.ops button[disabled]:not(.on):hover{box-shadow:inset 0 0 0 1.5px var(--line)}.ops:has(button.on)+.ot{margin-top:-8px}.ot{margin-bottom:20px}.ot textarea{margin-top:0}
+.sent.no i{background:#a8331f}.fx b{display:block;color:var(--wine);font-size:21px}.nb textarea{margin-top:12px}.nb .ln{margin-top:12px}.nb .ln[disabled]{opacity:.45;cursor:default}.nb label{font-size:inherit;margin:0}.sc+.ten+.pv{margin-bottom:8px}
+#out{min-height:200px}
 </style>
 </head>
 <body>
@@ -91,98 +95,125 @@ textarea{width:100%;margin-top:14px;font:17px/1.6 Greta,Tahoma,sans-serif;paddin
 </svg><div class="prog" id="prog" role="img" aria-label=""></div></div></header>
 <main id="main"><div class="wrap" id="app" aria-live="polite"></div></main>
 <script>{
-const T='000000011010000011111111011111111112222222222222000011111111011111111111111111111112222222222222000011111011011111111111112112112222222222222222000011111011011111111111112112112222222222222222000011111011011111111111112112112222222222222222',FS='https://formsubmit.co/ajax/'+atob('NzhhYjI3YjlhNGQyZWMwNzQ0MDhlODk4ODczMzE4NDM='),WA='966562904900';
-// أسئلة عن واقع الجهة: كل جواب يغيّر الترشيح أو يفيد فريق آماد
+const T='000000011010000011111111011111111112222222222222000011111111011111111111111111111112222222222222000011111011011111111111112112112222222222222222000011111011011111111111112112112222222222222222000011111011011111111111112112112222222222222222000011111011011111111111112112112222222222222222',FS='https://formsubmit.co/ajax/'+atob('NzhhYjI3YjlhNGQyZWMwNzQ0MDhlODk4ODczMzE4NDM='),CC=atob('Y29udGVudEBhbWFhZHNtLmNvbQ=='),WA='966562904900',O=9,OT='غير ذلك، اكتبوا ما تحتاجونه';
+// كل سؤال عن واقع الجهة، ومربوط ببند في الباقات أو بما يحتاجه فريق آماد قبل التواصل
 const V=[
-'<svg class="v" viewBox="0 0 92 76" aria-hidden="true"><rect width="92" height="76" fill="#5F294A"/><circle class="m2" cx="22" cy="26" r="11" fill="#DB9C61"/><rect class="m1" x="42" y="18" width="38" height="7" rx="2" fill="#fff"/><rect class="m1 b" x="50" y="31" width="30" height="7" rx="2" fill="#E2BEBA"/><rect class="m1 b" x="12" y="54" width="68" height="9" rx="2" fill="#DB9C61"/></svg>',
+'<svg class="v" viewBox="0 0 92 76" aria-hidden="true"><rect width="92" height="76" fill="#E2BEBA"/><path d="M44 42L28 70M44 42v28M44 42l16 28" stroke="#5F294A" stroke-width="4" fill="none"/><rect x="24" y="20" width="36" height="24" rx="4" fill="#5F294A"/><path d="M60 28l14-7v22l-14-7z" fill="#2b1522"/><circle class="m4" cx="32" cy="28" r="3.200" fill="#DB9C61"/></svg>',
 '<svg class="v" viewBox="0 0 92 76" aria-hidden="true"><rect width="92" height="76" fill="#EFDFD8"/><rect x="30" y="6" width="32" height="42" rx="5" fill="#2b1522"/><rect x="33" y="10" width="26" height="34" rx="2" fill="#DB9C61"/><path d="M43 21v12l10-6z" fill="#2b1522"/><g fill="#5F294A"><rect x="6" y="56" width="22" height="13" rx="2"/><rect x="31" y="56" width="30" height="13" rx="2"/><rect x="64" y="56" width="22" height="13" rx="2"/></g><rect class="m3" x="66" y="52" width="3" height="21" rx="1.500" fill="#c2571f"/></svg>',
 '<svg class="v" viewBox="0 0 92 76" aria-hidden="true"><rect width="92" height="76" fill="#DB9C61"/><path d="M18 25h14l5-8h18l5 8h14a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V29a4 4 0 0 1 4-4z" fill="#5F294A"/><circle cx="46" cy="42" r="13" fill="#F7F2EE"/><circle cx="46" cy="42" r="7.500" fill="#2b1522"/><circle class="m4" cx="69" cy="32" r="3.200" fill="#fff"/></svg>',
-'<svg class="v" viewBox="0 0 92 76" aria-hidden="true"><rect width="92" height="76" fill="#2b1522"/><rect x="18" y="33" width="56" height="33" rx="3" fill="#F7F2EE"/><path d="M41 42v15l13-7.500z" fill="#5F294A"/><g class="m5"><rect x="18" y="20" width="56" height="11" rx="2" fill="#DB9C61"/><path d="M26 20h8l-5 11h-8zM42 20h8l-5 11h-8zM58 20h8l-5 11h-8z" fill="#2b1522"/></g></svg>'];
+'<svg class="v" viewBox="0 0 92 76" aria-hidden="true"><rect width="92" height="76" fill="#2b1522"/><rect x="18" y="33" width="56" height="33" rx="3" fill="#F7F2EE"/><path d="M41 42v15l13-7.500z" fill="#5F294A"/><g class="m5"><rect x="18" y="20" width="56" height="11" rx="2" fill="#DB9C61"/><path d="M26 20h8l-5 11h-8zM42 20h8l-5 11h-8zM58 20h8l-5 11h-8z" fill="#2b1522"/></g></svg>',
+'<svg class="v" viewBox="0 0 92 76" aria-hidden="true"><rect width="92" height="76" fill="#5F294A"/><circle class="m2" cx="22" cy="26" r="11" fill="#DB9C61"/><rect class="m1" x="42" y="18" width="38" height="7" rx="2" fill="#fff"/><rect class="m1 b" x="50" y="31" width="30" height="7" rx="2" fill="#E2BEBA"/><rect class="m1 b" x="12" y="54" width="68" height="9" rx="2" fill="#DB9C61"/></svg>',
+'<svg class="v" viewBox="0 0 92 76" aria-hidden="true"><rect width="92" height="76" fill="#EFDFD8"/><rect x="16" y="54" width="60" height="5" rx="2.500" fill="#E2BEBA"/><g class="m3"><path d="M66 50l4-13 16-18 8 7-16 18z" fill="#DB9C61"/><path d="M66 50l4-13 8 7z" fill="#5F294A"/></g></svg>'];
 const Q=[
-{k:'state',q:'كيف حال حساباتكم اليوم؟',o:['ما عندنا حسابات، أو هي متوقفة','ننشر أحياناً، بلا خطة','ننشر بانتظام، والتفاعل ضعيف','حساباتنا جيدة، ونريدها أقوى']},
-{k:'goal',q:'ما أهم نتيجة تريدونها؟',h:'عليها نبني خطتكم، وبها يبدأ تقريركم كل شهر',o:['أن يثق بنا من يزور حساباتنا','أن يعرفنا ناس أكثر','أن يسجّل الناس أو يتبرعوا أو يشتروا','أن يرى المانحون والشركاء أثرنا']},
-{k:'plats',q:'أي الحسابات تريدون أن نديرها؟',h:'اختاروا كل ما تريدون',multi:1,o:['منصة X','إنستغرام','تيك توك','سناب شات','لينكدإن','يوتيوب','لا نعرف، اختاروا لنا']},
-{k:'video',q:'أي فيديو تحتاجون؟',v:1,o:[['فيديو (موشن جرافيك)','رسوم ونصوص تتحرك، بلا تصوير'],['مونتاج لتصويركم','ترسلون ما صوّرتموه بالجوال، ونحن نمنتجه'],['تصوير برامجكم','يزوركم مصور من آماد نصف يوم كل شهر'],['إنتاج كامل','نكتب الفكرة ونصور ونخرج، مثل القصص والمقابلات']]},
-{k:'ads',q:'هل تحتاجون إعلانات ممولة؟',h:'الإعلان الممول يوصل منشوركم لناس لا يتابعونكم',o:['لا، ليس الآن','نعم، إعلان واحد في الشهر','نعم، إعلانان في الشهر','نعم، ثلاثة أو أكثر','لا نعرف، انصحونا']},
-{k:'rep',q:'من يرد على تعليقات الناس ورسائلهم؟',o:['عندنا من يرد',['نريد أن تردوا عنا، ورسائلنا قليلة','أقل من 15 في الأسبوع'],['نريد أن تردوا عنا، ورسائلنا كثيرة','15 في الأسبوع أو أكثر']]},
-{k:'who',q:'من سيتابع معنا من جهتكم؟',h:'يرسل لنا الأخبار والصور، ويعتمد المنشورات',o:['شخص واحد، والقرار عنده','شخص يتابع، ومديره يعتمد','لجنة أو أكثر من مسؤول','لم نحدد أحداً بعد']},
-{k:'when',q:'أين وصلتم في القرار؟',o:['الميزانية معتمدة، ونريد أن نبدأ','ننتظر اعتماد الميزانية','نقارن بين العروض','نستكشف فقط']}];
+{k:'state',q:'كيف حال حساباتكم اليوم؟',o:['لا توجد حسابات، ونبدأ بالتأسيس','موجودة، ومتوقفة منذ مدة','نشطة، والنشر متقطع','منتظمة، ونريد رفع مستواها'],e:'مثال: عندنا حساب قديم ضاعت كلمة مروره'},
+{k:'block',q:'ما أكبر ما يعيقكم؟',h:'اختاروا واحداً أو اثنين',multi:1,max:2,o:['لا يوجد عندنا شخص متفرغ للحسابات','عندنا برامج وأخبار، ولا نعرف كيف نحولها إلى محتوى يُشاهد','ننشر، والتفاعل ضعيف','تصاميمنا متفاوتة، ولا تشبه هويتنا'],by:{1:{1:'عندنا منتجات وخدمات، ولا نعرف كيف نحولها إلى محتوى يُشاهد'}},e:'مثال: اعتماد المنشور عندنا يأخذ وقتاً طويلاً'},
+{k:'goal',q:'ماذا تريدون من حساباتكم خلال ستة أشهر؟',h:'اختاروا الأهم، وبه يبدأ تقريركم كل شهر',o:['أن يعرفنا الناس ويثقوا بنا','أن يصل المستفيدون إلى برامجنا ويسجلوا فيها','أن يرى المانحون أثرنا بوضوح','أن نجمع تبرعات أو نسوّق خدمة'],by:{1:{1:'أن يصلنا عملاء جدد ويتواصلوا معنا',2:'أن يرى الشركاء جودة عملنا',3:'أن نبيع أكثر'},2:{1:'أن يصل المستفيدون إلى خدماتنا ويستعملوها',2:'أن يرى المسؤولون والشركاء أثرنا بوضوح',3:'أن تنتشر حملة أو مبادرة نطلقها'}},e:'مثال: نريد أن نستقطب متطوعين'},
+{k:'plats',q:'أي الحسابات تريدون أن نديرها؟',h:'اختاروا كل ما تريدون، فعددها يحدد الباقة',multi:1,two:1,o:['منصة X','إنستغرام','تيك توك','سناب شات','لينكدإن','يوتيوب','لا نعرف، اختاروا لنا'],e:'مثال: قناة واتساب'},
+{k:'film',q:'من يصور لكم؟',v:1,o:[['عندنا مصور أو فريق','ترسلون لنا التصوير، ونحن نمنتجه'],['نصور بالجوال','نحسّن ما صوّرتموه ونمنتجه'],['نحتاج تصويراً من آماد','يزوركم مصورنا نصف يوم كل شهر'],['نحتاج إنتاجاً كاملاً','نكتب الفكرة ونصور ونخرج، مثل القصص والمقابلات'],['لا نحتاج تصويراً','يكفيكم فيديو (موشن جرافيك)، رسوم ونصوص تتحرك']],e:'مثال: نحتاج مصورة لفعالية نسائية'},
+{k:'rep',q:'كيف حال الرسائل والتعليقات عندكم؟',o:['قليلة، ونرد عليها بأنفسنا',['كثيرة، والردود تتأخر','15 في الأسبوع أو أكثر'],'غالباً لا نرد عليها','لا نعرف حجمها'],e:'مثال: نحتاج من يرد عنا في رمضان فقط'},
+{k:'ads',q:'ما تجربتكم مع الإعلانات الممولة؟',h:'الإعلان الممول يوصل منشوركم لناس لا يتابعونكم',o:['لم نجربها','جربناها، بلا نتيجة واضحة','نستعملها، ونريد إدارتها باحتراف','لا نحتاجها الآن'],e:'مثال: نحتاج إعلاناً واحداً لفعالية قريبة'},
+{k:'when',q:'متى تريدون البدء؟',o:['خلال أسبوعين','خلال شهر','خلال ثلاثة أشهر','نستكشف الخيارات الآن'],e:'مثال: بعد اعتماد الميزانية'}];
 const TYPES=['جهة غير ربحية','شركة أو متجر','جهة حكومية'];
 const P=[
 {n:'ركن',pl:'الأساسية',f:'لجهة تريد حضوراً منتظماً يثق به من يزور حسابها',p:2,posts:12,wk:'ثلاثة',v:2,c:0,r:0,s:0,pro:0,meet:'ونجتمع كل ثلاثة أشهر'},
 {n:'رواق',pl:'المتقدمة',f:'لجهة تريد جمهوراً أوسع ونتيجة تُقاس كل شهر',p:3,posts:16,wk:'أربعة',v:4,c:2,r:1,s:0,pro:0,meet:'ونجتمع كل شهر'},
 {n:'صرح',pl:'المتكاملة',f:'لجهة تريد إظهار أثرها بتصوير وإنتاج خاص بها',p:4,posts:20,wk:'خمسة',v:4,c:3,r:2,s:1,pro:1,meet:'ونجتمع كل أسبوعين'}];
 const MON=[[[1,4,6,8,11,13,15,18,20,22,25,27],[8,22]],[[1,4,5,7,8,11,12,14,15,18,19,21,22,25,26,28],[7,14,21,28]],[[1,4,5,6,7,8,11,12,13,14,15,18,19,20,21,22,25,26,27,28],[6,13,20,27]]];
-const $=i=>document.getElementById(i),app=$('app'),A={},C={type:-1,org:'',name:'',tel:''};let at=-1;
+const $=i=>document.getElementById(i),app=$('app'),A={},X={},C={type:-1,org:'',name:'',tel:'',sig:''};let at=-1;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const lab=o=>Array.isArray(o)?o[0]:o;
-function plan(){const n=A.plats.includes(6)?2:Math.max(2,A.plats.length),c=A.ads===4?[0,1,2,0][A.goal]:A.ads,r=A.rep,v=A.video,need={p:n,c,r,s:v>1?1:0,v:v?4:2,pro:v===3?1:0};
+const opt=(q,k)=>k===O?OT:q.by?.[C.type]?.[k]||q.o[k];
+const FV=[1,1,2,3,0];
+function plan(){const n=A.plats.includes(6)?2:Math.max(2,A.plats.length),c=A.ads===0?([1,2,0,2][A.goal]??1):[0,2,3,0][A.ads]??0,r=[0,2,1,0][A.rep]??0,v=FV[A.film]??0,need={p:n,c,r,s:v>1?1:0,v:v?4:2,pro:v===3?1:0};
  const k=+T[((n-2)*4+v)*12+c*3+r],B=P[k],g={};for(const f of ['p','c','r','s','v','pro'])g[f]=Math.max(0,need[f]-B[f]);
- return{k,B,g,p:Math.max(n,B.p),c:Math.max(c,B.c),r:Math.max(r,B.r),s:Math.max(need.s,B.s),v:B.v+g.v,vt:k===2?3:k===1&&v===0?1:v};}
+ return{k,B,g,p:Math.max(n,B.p),c:Math.max(c,B.c),r:Math.max(r,B.r),s:Math.max(need.s,B.s),v:B.v+g.v,vt:k===2?3:k===1&&v===0?1:v,nv:v};}
 const cnt=(n,o,t,m)=>n===1?o:n===2?t:m;
+const NUM=['ثلاث','أربع','خمس','ست','سبع'];
 function gets(x){const L=[],add=(n,b,p,e,sub)=>L.push({n,b,p,e,sub}),conv=x.k===2?150:60*x.r;
- add(x.p,cnt(x.p,'','منصتان نديرهما لكم','منصات نديرها لكم'),A.plats.includes(6)?'نختارها معكم بحسب جمهوركم':x.p>A.plats.length?'منها ما اخترتموه، والباقي نتفق عليه':A.plats.map(i=>Q[2].o[i]).join('، '),x.g.p);
+ add(x.p,cnt(x.p,'','منصتان نديرهما لكم','منصات نديرها لكم'),A.plats.includes(6)?'نختارها معكم بحسب جمهوركم':x.p>A.plats.length?'منها ما اخترتموه، والباقي نتفق عليه':A.plats.map(i=>i===O?esc(X.plats):Q[3].o[i]).join('، '),x.g.p);
  add(x.B.posts+x.g.v,'منشوراً في الشهر','نكتبها ونصممها بألوانكم وننشرها في منصاتكم، '+x.B.wk+' في الأسبوع تقريباً');
- const T4=x.vt===0?['منها فيديو (موشن جرافيك)','رسوم ونصوص تتحرك وتحكي فكرتكم بلا تصوير، حتى 30 ثانية للفيديو']:x.vt===1?['منها مقاطع من تصويركم','ترسلون ما صوّرتموه بالجوال، ونحن نمنتجه']:x.vt===2?['منها مقاطع من تصوير برامجكم','نمنتجها مما يصوره مصورنا عندكم']:['منها مقاطع من إنتاج آماد','نكتب الفكرة ونصور ونخرج، مثل القصص والمقابلات'];
+ const T4=x.vt===0?['منها فيديو (موشن جرافيك)','رسوم ونصوص تتحرك وتحكي فكرتكم بلا تصوير، حتى 30 ثانية للفيديو']:x.vt===1?['منها مقاطع من تصويركم',x.nv?'ترسلون لنا ما صوّرتموه، ونحن نمنتجه':'ترسلون لنا ما صوّرتموه بالجوال ونمنتجه، وإن لم يكن عندكم تصوير اتفقنا معكم على البديل']:x.vt===2?['منها مقاطع من تصوير برامجكم','نمنتجها مما يصوره مصورنا عندكم']:['منها مقاطع من إنتاج آماد','نكتب الفكرة ونصور ونخرج، مثل القصص والمقابلات'];
  add(x.v,T4[0],T4[1],x.g.v,1);
  if(x.s)add(1,'زيارة تصوير','مصور من آماد عندكم نصف يوم كل شهر، داخل مدينتكم',x.g.s);
  if(x.c)add(x.c,cnt(x.c,'إعلان ممول','إعلانان ممولان','إعلانات ممولة'),'نجهز الإعلان ونطلقه ونتابعه ونخبركم بنتيجته، وميزانيته تدفعونها للمنصة',x.g.c);
  if(conv)add(conv,'محادثة نرد عليها باسمكم','تعليقات ورسائل خاصة، بحد أقصى '+conv+' في الشهر',x.g.r);
  add('','خطة قبل الشهر، وتقرير بعده','تعدّلون على الخطة مرتين، '+x.B.meet);return L;}
-function why(){const w=[['تريدون أن يثق بكم من يزور حساباتكم، والحضور المنتظم أول ما يبني الثقة','تريدون أن يعرفكم ناس أكثر، وهذا يحتاج نشراً أكثر وفيديو','تريدون تسجيلاً أو تبرعاً أو بيعاً، فيبدأ تقريركم كل شهر بهذا الرقم','تريدون أن يرى المانحون أثركم، وأقوى ما يثبته قصة مصورة'][A.goal]];
- w.push(A.plats.includes(6)?'لم تحددوا المنصات، فنبدأ بما فيه جمهوركم':'اخترتم '+cnt(A.plats.length,'منصة واحدة','منصتين',['ثلاث','أربع','خمس','ست'][A.plats.length-3]+' منصات'));
- w.push(['يكفيكم فيديو (موشن جرافيك)، ولا تحتاجون مصوراً','عندكم تصوير، ويحتاج من يمنتجه','تحتاجون من يصور برامجكم','تحتاجون فيديو بفكرة وإخراج'][A.video]);
- if(A.ads>0&&A.ads<4)w.push('تحتاجون '+['','إعلاناً ممولاً واحداً','إعلانين ممولين','ثلاثة إعلانات ممولة'][A.ads]+' في الشهر');if(A.rep)w.push('تحتاجون من يرد على جمهوركم');return w;}
-function ready(){const s=[1,2,3,3][A.state]+[4,3,2,1][A.who]+[3,2,1,1][A.when],d=[];
+// سبب الترشيح: لا نذكر إلا جواباً تغطيه الباقة نفسها، وما زاد عليها نذكره إضافة
+function why(x){const k=x.k,g=x.g,w=[],n=A.plats.length,dk=A.plats.includes(6);
+ if(!g.p&&(dk?k===0:k===0?n<3:n===x.B.p||(k===2&&n>3)))w.push(dk?'أن اختيار المنصات لنا':cnt(n,'منصة واحدة','منصتين',NUM[n-3]+' منصات'));
+ if(!g.v&&!g.s&&!g.pro){const f=[k===1&&'مصوراً أو فريقاً عندكم',k===1&&'تصويراً بالجوال',k===2&&'حاجتكم إلى تصوير من فريقنا',k===2&&'حاجتكم إلى إنتاج كامل',k===0&&'أن الفيديو بلا تصوير يكفيكم'][A.film];if(f)w.push(f);}
+ if(!g.r&&A.rep===1)w.push('ردوداً تتأخر على الناس');if(!g.r&&A.rep===2)w.push('رسائل تبقى غالباً بلا رد');
+ if(!g.c){if(A.ads===1)w.push('إعلانات بلا نتيجة واضحة');if(A.ads===2)w.push('إعلانات تريدون إدارتها باحتراف');if(A.ads===0&&x.c&&k)w.push('هدفاً يحتاج إعلاناً ممولاً');}
+ if(k===0){if(A.rep===0)w.push('أنكم تردون على رسائلكم بأنفسكم');if(A.ads===3&&w.length<3)w.push('أنكم لا تحتاجون إعلانات الآن');}
+ const e=[g.p&&cnt(g.p,'منصة','منصتين',NUM[g.p-3]+' منصات'),g.v&&(x.nv===2?'مقاطع من تصوير برامجكم':'مقاطع من تصويركم'),g.s&&'زيارة تصوير',g.c&&cnt(g.c,'إعلاناً ممولاً','إعلانين ممولين','ثلاثة إعلانات ممولة'),g.r&&'الرد على الجمهور'].filter(Boolean);
+ return `اقترحنا ${x.B.n} ${w.length?'لأنكم ذكرتم '+w.join('، و'):'لأنها أقرب باقة إلى ما ذكرتموه'}${e.length?`، وأضفنا عليها ${e.join('، و')} بحسب إجاباتكم`:''}`;}
+function fix(x){const m=[['لا يوجد شخص متفرغ','فريق آماد يكتب ويصمم وينشر، ويكفينا منكم شخص واحد يرسل الأخبار ويعتمد الخطة'],[C.type===1?'منتجات وخدمات بلا محتوى يُشاهد':'برامج وأخبار بلا محتوى يُشاهد','نأخذ منكم أخبار الشهر، ونختار منها ما يهم الناس، ونكتبها في خطة تعتمدونها قبل النشر'],['تفاعل ضعيف','نبدأ بتشخيص حساباتكم، ثم نراجع الأداء كل أسبوع ونعدّل ما يحتاج'],['تصاميم متفاوتة',x.k===2?'نضبط هويتكم في شهر التأسيس، ثم نصمم بها كل منشور تصميماً جديداً':'نبني لكم في شهر التأسيس قالباً ثابتاً بألوانكم، فيعرف الناس منشوركم من شكله']];
+ const L=A.block.filter(i=>i!==O).map(i=>m[i]);if(Q.some(q=>has(q.k)))L.push(['ما كتبتموه لنا','يقرؤه فريق آماد قبل التواصل معكم، ويبني عليه عرضكم']);return L;}
+const has=k=>Array.isArray(A[k])?A[k].includes(O):A[k]===O;
+function ready(){const s=([1,1,2,3][A.state]??2)+([3,2,1,1,2][A.film]??2)+([4,3,2,1][A.when]??2),d=[];
  if(A.plats.length>4)d.push('ابدأوا بأهم منصتين أو ثلاث، ثم زيدوا بعد ثلاثة أشهر');
- if(A.goal===2&&A.ads===0)d.push('هدفكم تسجيل أو تبرع أو بيع، وإعلان ممول واحد في الشهر يقربكم منه أسرع');
- if(A.goal===3&&A.video===0)d.push('صوّروا بالجوال قصة مستفيد واحد كل شهر، فالمانح يقتنع بالقصة أكثر من التصميم');
+ if((A.goal===1||A.goal===3)&&A.ads===3)d.push('هدفكم يحتاج وصولاً أوسع، وإعلان ممول واحد في الشهر يقربكم منه أسرع');
+ if(A.goal===2&&A.film===4)d.push(C.type===1?'صوّروا بالجوال قصة عميل واحد كل شهر، فالشريك يقتنع بالقصة أكثر من التصميم':`صوّروا بالجوال قصة مستفيد واحد كل شهر، ف${C.type===2?'الشريك':'المانح'} يقتنع بالقصة أكثر من التصميم`);
  if(A.state===0)d.push('نجهز لكم الحسابات وشكلها في شهر التأسيس، قبل أول منشور');
- if(A.who===2)d.push('اختاروا شخصاً واحداً يجمع ملاحظات اللجنة، حتى لا يتأخر النشر');if(A.who===3)d.push('سمّوا شخصاً واحداً يتابع معنا قبل البداية');
- if(A.when===1)d.push('نجهز لكم عرضاً مكتوباً يساعدكم على اعتماد الميزانية');if(A.video===1)d.push('اجمعوا صوركم ومقاطعكم في مجلد واحد نبدأ منه');
+ if(A.state===1)d.push('جهزوا بيانات الدخول إلى حساباتكم المتوقفة، فاستعادة الحساب قد تأخذ وقتاً');
+ if(A.rep===3)d.push('نقيس حجم رسائلكم في شهر التأسيس، ثم تقررون هل تحتاجون من يرد عنكم');
+ if(A.when===2)d.push('شهر التأسيس يسبق أول منشور، فابدأوا قبل موعدكم بشهر');
+ if(A.film<2)d.push('اجمعوا صوركم ومقاطعكم في مجلد واحد نبدأ منه');
  if(!d.length)d.push('حددوا أول ثلاثة أخبار تريدون أن يعرفها الناس عنكم');
  return{s,m:s>8?'جاهزون للبداية':s>5?'ينقصكم تجهيز بسيط':'نبدأ معكم خطوة خطوة',d:d.slice(0,3)};}
 function prog(){const on=at>=0&&at<Q.length;$('prog').innerHTML=on?Q.map((q,i)=>`<i class="${i<at?'f':i===at?'n':''}"></i>`).join(''):'';$('prog').setAttribute('aria-label',on?`السؤال ${at+1} من ${Q.length}`:'');}
 function show(h,mid){$('main').className=mid?'mid':'';app.innerHTML=`<div class="in">${h}</div>`;prog();scrollTo(0,0);app.querySelector('h1,h2')?.focus({preventScroll:true});}
-function start(){at=-1;for(const k in A)delete A[k];show(`<div class="st"><h1 tabindex="-1">أي باقة تناسب جهتكم؟</h1><p>ثمانية أسئلة سهلة عن جهتكم، ثم تظهر لكم الباقة المناسبة وما يصلكم فيها كل شهر</p><button class="go" id="go">ابدأوا الاختبار</button></div>`,1);$('go').onclick=()=>ask(0);}
-function ask(i){at=i;const q=Q[i],sel=k=>q.multi?(A[q.k]||[]).includes(k):A[q.k]===k;
- show(`<div class="q"><h2 tabindex="-1">${q.q}</h2>${q.h?`<p>${q.h}</p>`:''}<div class="ops ${q.multi?'two':''}">${q.o.map((o,k)=>`<button type="button" data-k="${k}" class="${sel(k)?'on':''} ${q.multi&&k===6?'w':''}" ${q.multi?`aria-pressed="${sel(k)}"`:''}>${q.v?V[k]:''}<span>${Array.isArray(o)?`${q.v?`<b>${o[0]}</b>`:o[0]}<small>${o[1]}</small>`:o}</span></button>`).join('')}</div><div class="nx">${q.multi?`<button type="button" class="go" id="nx">التالي</button>`:''}<button type="button" class="bk" id="bk">${i?'السؤال السابق':'رجوع'}</button></div></div>`);
- const B=[...app.querySelectorAll('.ops button')],nxt=()=>i+1<Q.length?ask(i+1):who();
- if(q.multi){const up=()=>{B.forEach((b,k)=>{b.classList.toggle('on',sel(k));b.setAttribute('aria-pressed',sel(k))});$('nx').disabled=!(A[q.k]||[]).length};up();
-  B.forEach((b,k)=>b.onclick=()=>{let s=A[q.k]||[];s=s.includes(k)?s.filter(x=>x!==k):k===6?[6]:[...s.filter(x=>x!==6),k];A[q.k]=s.sort((a,b)=>a-b);up()});$('nx').onclick=nxt;}
- else B.forEach((b,k)=>b.onclick=()=>{A[q.k]=k;B.forEach((x,j)=>{x.classList.toggle('on',j===k);x.disabled=true});setTimeout(nxt,240)});
- $('bk').onclick=()=>i?ask(i-1):start();}
+function start(){at=-1;for(const k in A)delete A[k];for(const k in X)delete X[k];show(`<div class="st"><h1 tabindex="-1">أي باقة تناسب جهتكم؟</h1><p>ثمانية أسئلة سهلة عن جهتكم، ثم تظهر لكم الباقة المناسبة وما يصلكم فيها كل شهر</p><button class="go" id="go">ابدأوا الاختبار</button></div>`,1);$('go').onclick=who;}
+function ask(i){at=i;const q=Q[i],m=q.multi,off=k=>q.k==='block'&&k===2&&A.state===0,ks=[...q.o.keys(),O].filter(k=>!off(k));
+ if(m)A[q.k]=(A[q.k]||[]).filter(k=>!off(k));const sel=k=>m?A[q.k].includes(k):A[q.k]===k;
+ show(`<div class="q"><h2 tabindex="-1">${q.q}</h2>${q.h?`<p>${q.h}</p>`:''}<div class="ops ${q.two?'two':''}">${ks.map(k=>{const o=opt(q,k);return `<button type="button" data-k="${k}" class="${q.two&&k>5?'w':''}" aria-pressed="false">${q.v?V[k===O?5:k]:''}<span>${Array.isArray(o)?`${q.v?`<b>${o[0]}</b>`:o[0]}<small>${o[1]}</small>`:q.v?`<b>${o}</b>`:o}</span></button>`}).join('')}</div><div class="ot" id="ob" hidden><textarea id="ot" rows="3" maxlength="300" aria-label="${OT}" placeholder="${q.e}">${esc(X[q.k]||'')}</textarea></div><div class="nx"><button type="button" class="go" id="nx">التالي</button><button type="button" class="bk" id="bk">${i?'السؤال السابق':'رجوع'}</button></div></div>`);
+ const B=[...app.querySelectorAll('.ops button')],nxt=()=>{if(has(q.k))X[q.k]=$('ot').value.trim();else delete X[q.k];i+1<Q.length?ask(i+1):result();};
+ const up=()=>{const full=q.max&&A[q.k].length>=q.max;B.forEach(b=>{const k=+b.dataset.k,s=sel(k);b.classList.toggle('on',s);b.setAttribute('aria-pressed',s);b.disabled=!!full&&!s;});
+  $('ob').hidden=!has(q.k);$('nx').hidden=!m&&!has(q.k);$('nx').disabled=m&&!A[q.k].length||has(q.k)&&$('ot').value.trim().length<2;};
+ B.forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+  if(m){let s=A[q.k];s=s.includes(k)?s.filter(x=>x!==k):q.two&&k===6?[6]:[...s.filter(x=>!q.two||x!==6),k];A[q.k]=s.sort((a,b)=>a-b);up();if(k===O&&s.includes(O))$('ot').focus();}
+  else{A[q.k]=k;up();if(k===O)$('ot').focus();else{B.forEach(x=>x.disabled=true);setTimeout(nxt,240);}}});
+ $('ot').oninput=()=>{X[q.k]=$('ot').value;up();};$('nx').onclick=nxt;$('bk').onclick=()=>i?ask(i-1):who();up();}
 const digits=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');
 const intl=t=>{let d=digits(t).replace(/^00/,'');if(/^05\d{8}$/.test(d))d='966'+d.slice(1);else if(/^5\d{8}$/.test(d))d='966'+d;return d;};
 const okTel=t=>{const d=intl(t);return d.startsWith('966')?/^9665\d{8}$/.test(d)||/^9661\d{8}$/.test(d):/^0?1\d{8}$/.test(d)||(d.length>9&&d.length<16&&!d.startsWith('0'));};
-function who(){at=Q.length;show(`<div class="q"><h2 tabindex="-1">نتيجتكم جاهزة، لمن نكتبها؟</h2><p>تظهر لكم الآن، وتصل نسخة منها إلى فريق آماد ليتواصل معكم</p><form id="f" novalidate>
+const now=()=>new Date().toLocaleString('ar-SA-u-nu-latn-ca-gregory',{timeZone:'Asia/Riyadh',dateStyle:'medium',timeStyle:'short'});
+async function post(sub,f){const t=intl(C.tel),body={_subject:sub,_cc:CC,_template:'table',_captcha:'false',_honey:C.hp||'','الجهة':C.org,'نوع الجهة':TYPES[C.type],'الاسم':C.name,'الجوال':t,'واتساب':'https://wa.me/'+t,...f,'الوقت':now()};
+ const c=new AbortController(),z=setTimeout(()=>c.abort(),240000);
+ try{const r=await fetch(FS,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:c.signal,keepalive:true}),j=await r.json();return r.ok&&String(j.success)==='true';}catch{return false;}finally{clearTimeout(z);}}
+function who(){at=-1;show(`<div class="q"><h2 tabindex="-1">نبدأ بكم، من أنتم؟</h2><p>نكتب النتيجة باسم جهتكم، ونتواصل معكم بعدها</p><form id="f" novalidate>
  <div><label for="org">اسم الجهة</label><input id="org" autocomplete="organization" maxlength="90" value="${esc(C.org)}"></div>
  <div><span class="lb" id="tl">نوعها</span><div class="ch" role="group" aria-labelledby="tl">${TYPES.map((t,i)=>`<button type="button" data-i="${i}" class="${C.type===i?'on':''}">${t}</button>`).join('')}</div></div>
  <div><label for="nm">اسمكم</label><input id="nm" autocomplete="name" maxlength="60" value="${esc(C.name)}"></div>
  <div><label for="tel">رقم الجوال</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="05xxxxxxxx" value="${esc(C.tel)}"></div>
  <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="er" id="er" role="alert" hidden></p>
- <div><button class="go" type="submit">أظهروا النتيجة</button></div><p class="pv">نستعمل بياناتكم للتواصل معكم بخصوص هذه النتيجة فقط</p></form><button type="button" class="bk" id="bk" style="margin-top:10px">السؤال السابق</button></div>`);
+ <div><button class="go" type="submit">إلى الأسئلة</button></div><p class="pv">تصل بياناتكم إلى فريق آماد عند الانتقال إلى الأسئلة، ونستعملها للتواصل معكم بخصوص الباقات فقط</p></form><button type="button" class="bk" id="bk" style="margin-top:10px">رجوع</button></div>`);
  const ch=[...app.querySelectorAll('.ch button')],keep=()=>{C.org=$('org').value.trim();C.name=$('nm').value.trim();C.tel=$('tel').value.trim()};
- ch.forEach((b,i)=>b.onclick=()=>{C.type=i;ch.forEach((x,j)=>x.classList.toggle('on',j===i))});$('bk').onclick=()=>{keep();ask(Q.length-1)};
+ ch.forEach((b,i)=>b.onclick=()=>{C.type=i;ch.forEach((x,j)=>x.classList.toggle('on',j===i))});$('bk').onclick=()=>{keep();start()};
  $('f').onsubmit=e=>{e.preventDefault();keep();const bad=!C.org?['org','اكتبوا اسم الجهة']:C.type<0?['','اختاروا نوع الجهة']:!C.name?['nm','اكتبوا اسمكم']:!okTel(C.tel)?['tel','تأكدوا من رقم الجوال، مثل 0501234567']:0;
-  app.querySelectorAll('input').forEach(x=>x.classList.remove('bad'));if(bad){$('er').hidden=false;$('er').textContent=bad[1];if(bad[0]){$(bad[0]).classList.add('bad');$(bad[0]).focus()}return;}C.hp=$('hp').value;result();};}
-const ans=k=>{const q=Q.find(q=>q.k===k),a=A[k];return q.multi?a.map(i=>q.o[i]).join('، '):Array.isArray(q.o[a])?q.o[a].join('، '):q.o[a];};
-async function send(x,L,R){const t=intl(C.tel),ex=L.filter(l=>l.e).map(l=>l.b.replace(/^منها /,'')),hot=['عالية، الميزانية معتمدة','متوسطة، ينتظرون اعتماد الميزانية','متوسطة، يقارنون بين العروض','عادية، يستكشفون'][A.when];
- const body={_subject:`اختبار الباقات: ${C.org}، ${x.B.n}`,_template:'table',_captcha:'false',_honey:C.hp||'','الجهة':C.org,'نوع الجهة':TYPES[C.type],'الاسم':C.name,'الجوال':t,'واتساب':'https://wa.me/'+t,'الباقة المناسبة':`${x.B.n} (${x.B.pl})`,'إضافات على الباقة':ex.length?ex.join('، '):'لا شيء','أولوية التواصل':hot,'حال الحسابات':ans('state'),'أهم نتيجة':ans('goal'),'الحسابات المطلوبة':ans('plats'),'الفيديو':ans('video'),'الإعلانات الممولة':ans('ads'),'الرد على الجمهور':ans('rep'),'من يتابع معنا':ans('who'),'القرار':ans('when'),'الجاهزية':R.s+' من 10','نصيحتنا لهم':R.d.join('، '),'وقت الاختبار':new Date().toLocaleString('ar-SA-u-nu-latn-ca-gregory',{timeZone:'Asia/Riyadh',dateStyle:'medium',timeStyle:'short'})};
- const c=new AbortController(),z=setTimeout(()=>c.abort(),240000);
- try{const r=await fetch(FS,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:c.signal,keepalive:true}),j=await r.json();return r.ok&&String(j.success)==='true';}catch{return false;}finally{clearTimeout(z);}}
-function result(){at=Q.length+1;const x=plan(),B=x.B,L=gets(x),w=why(),R=ready(),[p,c]=MON[x.k];
+  app.querySelectorAll('input').forEach(x=>x.classList.remove('bad'));if(bad){$('er').hidden=false;$('er').textContent=bad[1];if(bad[0]){$(bad[0]).classList.add('bad');$(bad[0]).focus()}return;}C.hp=$('hp').value;
+  const sig=[C.org,C.type,C.name,intl(C.tel)].join('|');if(sig!==C.sig){C.sig=sig;post(`بدأ الاختبار: ${C.org}`,{'الحال':'بدأ الاختبار الآن، وتصلكم رسالة ثانية بالنتيجة إذا أكمله'});}ask(0);};}
+const one=(q,k)=>k===O?'(كتبوا) '+X[q.k]:[opt(q,k)].flat().join('، '),ans=k=>{const q=Q.find(q=>q.k===k);return[A[k]].flat().map(i=>one(q,i)).join(' + ');};
+const LB={state:'حال الحسابات',block:'ما يعيقهم',goal:'ما يريدونه خلال ستة أشهر',plats:'الحسابات المطلوبة',film:'التصوير',rep:'الرسائل والتعليقات',ads:'الإعلانات الممولة',when:'موعد البدء'};
+const WH=['البدء خلال أسبوعين','البدء خلال شهر','البدء خلال ثلاثة أشهر','يستكشفون'],HOT=['عالية','متوسطة','عادية','عادية'];
+function result(){at=Q.length+1;const x=plan(),B=x.B,L=gets(x),w=why(x),F=fix(x),R=ready(),[p,c]=MON[x.k];
  const cal=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map(t=>`<span>${t}</span>`).join('')+Array.from({length:30},(_,i)=>{const t=i+1,o=p.indexOf(t);return `<i class="${c.includes(t)?'c':o>=0?'p':''}" style="grid-column:${(t+3)%7+1};--k:${o}">${t}</i>`}).join('');
- const text=`نتيجة اختبار باقات آماد\n${C.org}\nالباقة المناسبة: ${B.n} (${B.pl})\n\nيصلكم كل شهر:\n${L.map(l=>`- ${l.n?l.n+' ':''}${l.b}`).join('\n')}\n\nالجاهزية: ${R.s} من 10`;
- const wa=`https://wa.me/${WA}?text=${encodeURIComponent(`السلام عليكم، أنا ${C.name} من ${C.org}\nظهرت لنا باقة (${B.n}) في اختبار باقات آماد، ونريد أن نعرف التفاصيل\n\nنوع الجهة: ${TYPES[C.type]}\nالجوال: ${digits(C.tel)}\nحال الحسابات: ${ans('state')}\nأهم نتيجة: ${ans('goal')}\nالحسابات المطلوبة: ${ans('plats')}\nالفيديو: ${ans('video')}\nالإعلانات الممولة: ${ans('ads')}\nالرد على الجمهور: ${ans('rep')}\nمن يتابع معكم: ${ans('who')}\nالقرار: ${ans('when')}`)}`;
- show(`<div class="rs"><p>${esc(C.org)}، باقتكم المناسبة:</p><h2 tabindex="-1">${B.n}</h2><p class="pl">الباقة ${B.pl}</p><p class="for">${B.f}</p><p class="sent" id="sn" role="status"><i></i><span>نرسل نسخة إلى فريق آماد</span></p>
+ const text=`نتيجة اختبار باقات آماد\n${C.org}\nالباقة المناسبة: ${B.n} (${B.pl})\n${w}\n\nيصلكم كل شهر:\n${L.map(l=>`- ${l.n?l.n+' ':''}${l.b}`).join('\n')}\n\nالجاهزية: ${R.s} من 10`;
+ const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(`السلام عليكم، أنا ${C.name} من ${C.org}\n${t}`)}`,wr=wa(`ظهرت لنا باقة (${B.n}) في اختبار باقات آماد، ونريد أن نعرف التفاصيل\n\nنوع الجهة: ${TYPES[C.type]}\nالجوال: ${digits(C.tel)}\n${Q.map(q=>`${q.q.replace('؟','')}: ${ans(q.k).replace(/\(كتبوا\) /g,'')}`).join('\n')}`);
+ show(`<div class="rs"><p>${esc(C.org)}، باقتكم المناسبة:</p><h2 tabindex="-1">${B.n}</h2><p class="pl">الباقة ${B.pl}</p><p class="for">${w}</p><p class="sent" id="sn" role="status"><i></i><span>نرسل إجابتكم إلى فريق آماد</span></p>
  <div class="cal" role="img" aria-label="شهر مثال فيه ${p.length} منشوراً منها ${c.length} فيديو">${cal}</div><p class="leg"><span><i></i>منشور</span><span><i class="c"></i>فيديو</span><span>شهر مثال</span></p>
  <div class="bl"><h3>ماذا يصلكم كل شهر؟</h3><ul class="gt">${L.map(l=>`<li class="${l.sub?'sub':''}"><span class="n">${l.n||'<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M4 13l5.500 5.500L20 7" fill="none" stroke="currentColor" stroke-width="3.400"/></svg>'}</span><div><b>${l.b}${l.e?'<em>إضافة على الباقة</em>':''}</b><p>${l.p}</p></div></li>`).join('')}</ul></div>
- <div class="bl"><h3>لماذا اخترناها لكم؟</h3><ul class="t">${w.map(t=>`<li>${t}</li>`).join('')}</ul></div>
- <div class="bl"><h3>جاهزيتكم ونصيحتنا</h3><p class="sc"><b>${R.s}</b><span>من 10، ${R.m}</span></p><div class="ten" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<R.s?'f':''}"></i>`).join('')}</div><ul class="t">${R.d.map(t=>`<li>${t}</li>`).join('')}</ul></div>
- <div class="bts"><a class="a go" target="_blank" rel="noopener" href="${wa}">تواصلوا معنا على واتساب</a><button type="button" class="ln" id="cp">انسخوا النتيجة</button></div><button type="button" class="bk" id="re" style="margin-top:18px">أعيدوا الاختبار</button></div>`);
- const sn=$('sn'),slow=setTimeout(()=>{sn.lastChild.textContent='نتيجتكم في الطريق إلى فريق آماد، ولا تحتاجون الانتظار'},6000);
- send(x,L,R).then(ok=>{clearTimeout(slow);const s=$('sn');if(!s||s!==sn)return;s.classList.toggle('ok',ok);s.lastChild.textContent=ok?'وصلت النتيجة إلى فريق آماد، ونتواصل معكم قريباً':'لم تصلنا نتيجتكم بعد، أرسلوها لنا بضغطة واحدة';if(!ok){const l=document.createElement('a');l.className='a go sw';l.id='sw';l.target='_blank';l.rel='noopener';l.href=wa;l.textContent='أرسلوا نتيجتكم على واتساب';s.after(l);}});
+ <div class="bl"><h3>كيف نعالج ما يعيقكم؟</h3><ul class="t fx">${F.map(t=>`<li><b>${t[0]}</b>${t[1]}</li>`).join('')}</ul></div>
+ <div class="bl"><h3>جاهزيتكم ونصيحتنا</h3><p class="sc"><b>${R.s}</b><span>من 10، ${R.m}</span></p><div class="ten" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<R.s?'f':''}"></i>`).join('')}</div><p class="pv">نحسبها من حال حساباتكم وتصويركم وموعد بدايتكم</p><ul class="t">${R.d.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+ <div class="bl nb"><h3><label for="nt">أي شيء تريدون أن نعرفه قبل التواصل؟</label></h3><p class="pv">اختياري، مثل أفضل وقت للاتصال أو موسم قريب عندكم</p><textarea id="nt" rows="4" maxlength="900"></textarea><button type="button" class="ln" id="ns" disabled>أرسلوا الملاحظة</button><p class="sent" id="nr" role="status" hidden><i></i><span></span></p></div>
+ <div class="bts"><a class="a go" target="_blank" rel="noopener" href="${wr}">تواصلوا معنا على واتساب</a><button type="button" class="ln" id="cp">انسخوا النتيجة</button></div><button type="button" class="bk" id="re" style="margin-top:18px">أعيدوا الاختبار</button></div>`);
+ // حالة الإرسال: الخدمة قد تتأخر دقيقة أو أكثر في الرد، فلا نقول وصلت إلا بعد ردها
+ const track=(el,pr,mid,ok,bad,url,lab)=>{const s=el.querySelector('span'),sl=setTimeout(()=>{s.textContent=mid},6000);return pr.then(y=>{clearTimeout(sl);el.classList.toggle('ok',y);el.classList.toggle('no',!y);s.textContent=y?ok:bad;if(!y){const l=document.createElement('a');l.className='a go sw';l.target='_blank';l.rel='noopener';l.href=url;l.textContent=lab;el.after(l);}return y;});};
+ const G=x.g,ex=[G.p&&`منصات: ${G.p}`,G.v&&`مقاطع: ${G.v}`,G.s&&'زيارة تصوير: 1',G.c&&`إعلانات: ${G.c}`,G.r&&`محادثات: ${60*G.r}`].filter(Boolean),wh=WH[A.when]||'موعد كتبوه',wrote=Q.filter(q=>has(q.k)).map(q=>`${LB[q.k]}: ${X[q.k]}`);
+ track($('sn'),post(`اختبار الباقات: ${C.org}، ${B.n}، ${wh}`,{'الباقة المناسبة':`${B.n} (${B.pl})`,'سبب الاقتراح':w,'إضافات على الباقة':ex.length?ex.join('، '):'لا شيء','أولوية التواصل':A.when===O?'اقرؤوا موعدهم: '+X.when:`${HOT[A.when]}، ${wh}`,...(wrote.length?{'ما كتبوه بأنفسهم':wrote.join(' | ')}:{}),...Object.fromEntries(Q.map(q=>[LB[q.k],ans(q.k)])),'الجاهزية':R.s+' من 10','نصيحتنا لهم':R.d.join('، ')}),
+  'إجابتكم في الطريق إلينا، ونتواصل معكم خلال يوم عمل','وصلتنا إجابتكم، وسنتواصل معكم خلال يوم عمل','تعذر إرسال إجابتكم، أرسلوها لنا بضغطة واحدة',wr,'أرسلوا إجابتكم على واتساب');
+ $('nt').oninput=()=>{$('ns').disabled=$('nt').value.trim().length<2};
+ $('ns').onclick=()=>{const t=$('nt').value.trim(),el=$('nr');$('ns').disabled=$('nt').disabled=true;el.hidden=false;el.className='sent';el.querySelector('span').textContent='نرسل ملاحظتكم';el.parentNode.querySelector('.sw')?.remove();
+  track(el,post(`ملاحظة قبل التواصل: ${C.org}`,{'الملاحظة':t,'الباقة المناسبة':B.n}),'ملاحظتكم في الطريق إلينا','وصلتنا ملاحظتكم، شكراً لكم','تعذر إرسال ملاحظتكم، أرسلوها لنا بضغطة واحدة',wa('ملاحظة بعد اختبار الباقات: '+t),'أرسلوا الملاحظة على واتساب').then(y=>{if(!y)$('nt')&&($('nt').disabled=false,$('ns').disabled=false);});};
  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('cp').textContent='نُسخت النتيجة';}catch{if(!$('out')){const t=document.createElement('textarea');t.id='out';t.readOnly=true;t.value=text;t.setAttribute('aria-label','نص النتيجة للنسخ');$('re').before(t);t.select();}}};
  $('re').onclick=start;}
 start();
